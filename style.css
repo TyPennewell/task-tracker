@@ -1,0 +1,94 @@
+:root {
+  --bg: #f4f1ec;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #7b8794;
+  --accent: #2f6f5e;
+  --border: #e4e7eb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+h1 { font-size: 1.75rem; }
+.subtitle { color: var(--muted); margin-bottom: 20px; }
+
+.task-form { display: flex; gap: 8px; margin-bottom: 16px; }
+
+.task-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.task-form input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+button {
+  cursor: pointer;
+  font: inherit;
+  border: none;
+  border-radius: 8px;
+}
+
+.task-form button {
+  background: var(--accent);
+  color: white;
+  padding: 10px 18px;
+}
+
+.filters { display: flex; gap: 6px; margin-bottom: 12px; }
+
+.filter {
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+}
+
+.filter.active { background: var(--bg); color: var(--text); font-weight: 600; }
+
+.task-list { list-style: none; }
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-list li.done span { text-decoration: line-through; color: var(--muted); }
+.task-list span { flex: 1; }
+.task-list input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.delete-btn { background: transparent; color: var(--muted); font-size: 1.1rem; }
+.delete-btn:hover { color: #c0392b; }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.link-btn { background: transparent; color: var(--accent); }
