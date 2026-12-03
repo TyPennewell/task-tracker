@@ -2,7 +2,7 @@
 
 A simple to-do list app made with plain HTML, CSS, and JavaScript. No frameworks, nothing to install.
 
-I started from a project Claude built with me while I was learning web basics, and I'm adding my own features to it.
+Claude (an AI assistant) wrote the code for this app, including the dark mode feature. I'm using it to learn how HTML, CSS, and JavaScript work together.
 
 ## Try it
 
