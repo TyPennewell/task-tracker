@@ -16,6 +16,7 @@ I started from a project Claude built with me while I was learning web basics, a
 - **Filter:** show **All**, only **Active**, or only **Done** tasks.
 - **Clear completed:** remove every finished task at once.
 - **Remembers your list:** tasks are saved in your browser, so they're still there after a refresh.
+- **Dark mode:** click the 🌙 button in the corner. It remembers your choice, and if you haven't picked one yet, it matches your computer's setting.
 
 ## How it's built
 
@@ -34,4 +35,3 @@ I started from a project Claude built with me while I was learning web basics, a
 
 - Edit a task by double-clicking it
 - Add due dates or priority tags
-- A dark mode toggle

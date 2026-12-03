@@ -5,6 +5,22 @@
   --muted: #7b8794;
   --accent: #2f6f5e;
   --border: #e4e7eb;
+  --on-accent: #ffffff;
+  --danger: #c0392b;
+  color-scheme: light;
+}
+
+/* Dark mode: same color names, darker values. script.js adds the "dark" class to <html>. */
+:root.dark {
+  --bg: #121417;
+  --card: #1e2227;
+  --text: #e4e7eb;
+  --muted: #9aa5b1;
+  --accent: #6cc2a8;
+  --border: #323840;
+  --on-accent: #0f1a17;
+  --danger: #ff7b6b;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,6 +47,19 @@ body {
 h1 { font-size: 1.75rem; }
 .subtitle { color: var(--muted); margin-bottom: 20px; }
 
+.app-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+
+.theme-toggle {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .task-form { display: flex; gap: 8px; margin-bottom: 16px; }
 
 .task-form input {
@@ -39,6 +68,8 @@ h1 { font-size: 1.75rem; }
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 1rem;
+  background: var(--card);
+  color: var(--text);
 }
 
 .task-form input:focus { outline: 2px solid var(--accent); border-color: transparent; }
@@ -52,7 +83,7 @@ button {
 
 .task-form button {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   padding: 10px 18px;
 }
 
@@ -81,7 +112,7 @@ button {
 .task-list input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
 
 .delete-btn { background: transparent; color: var(--muted); font-size: 1.1rem; }
-.delete-btn:hover { color: #c0392b; }
+.delete-btn:hover { color: var(--danger); }
 
 footer {
   display: flex;

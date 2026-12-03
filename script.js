@@ -9,6 +9,22 @@ const list = document.getElementById("task-list");
 const count = document.getElementById("task-count");
 const clearDoneBtn = document.getElementById("clear-done");
 const filterButtons = document.querySelectorAll(".filter");
+const themeToggle = document.getElementById("theme-toggle");
+
+// ----- Dark mode (remembers your choice after a refresh) -----
+function applyTheme(isDark) {
+  document.documentElement.classList.toggle("dark", isDark);
+  themeToggle.innerHTML = isDark
+    ? '<span aria-hidden="true">☀️</span> Light mode'
+    : '<span aria-hidden="true">🌙</span> Dark mode';
+}
+
+function loadTheme() {
+  const saved = localStorage.getItem("theme");
+  if (saved) return saved === "dark";
+  // No saved choice yet: follow the computer's own light/dark setting.
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
 
 // ----- Storage (keeps tasks after a page refresh) -----
 function loadTasks() {
@@ -102,4 +118,11 @@ clearDoneBtn.addEventListener("click", () => {
   render();
 });
 
+themeToggle.addEventListener("click", () => {
+  const isDark = !document.documentElement.classList.contains("dark");
+  applyTheme(isDark);
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+});
+
+applyTheme(loadTheme());
 render();
