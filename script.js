@@ -60,6 +60,14 @@ function render() {
 
     const text = document.createElement("span");
     text.textContent = task.text;
+    text.title = "Double-click to edit";
+    text.addEventListener("dblclick", () => startEdit(task, text));
+
+    const edit = document.createElement("button");
+    edit.className = "edit-btn";
+    edit.textContent = "✎";
+    edit.setAttribute("aria-label", "Edit task");
+    edit.addEventListener("click", () => startEdit(task, text));
 
     const del = document.createElement("button");
     del.className = "delete-btn";
@@ -67,7 +75,7 @@ function render() {
     del.setAttribute("aria-label", "Delete task");
     del.addEventListener("click", () => deleteTask(task.id));
 
-    li.append(checkbox, text, del);
+    li.append(checkbox, text, edit, del);
     list.appendChild(li);
   });
 
@@ -86,6 +94,39 @@ function toggleTask(id) {
   tasks = tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
   saveTasks();
   render();
+}
+
+function editTask(id, newText) {
+  tasks = tasks.map((t) => (t.id === id ? { ...t, text: newText } : t));
+  saveTasks();
+  render();
+}
+
+// Swap the task's text for a text box. Enter or clicking away saves, Escape cancels.
+function startEdit(task, span) {
+  const field = document.createElement("input");
+  field.type = "text";
+  field.className = "edit-input";
+  field.value = task.text;
+  field.setAttribute("aria-label", "Edit task");
+  span.replaceWith(field);
+  field.focus();
+  field.select();
+
+  let finished = false; // stops it saving twice (Enter, then the blur that follows)
+  function finish(save) {
+    if (finished) return;
+    finished = true;
+    const newText = field.value.trim();
+    if (save && newText) editTask(task.id, newText);
+    else render(); // cancelled or left empty: put the old text back
+  }
+
+  field.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") finish(true);
+    if (e.key === "Escape") finish(false);
+  });
+  field.addEventListener("blur", () => finish(true));
 }
 
 function deleteTask(id) {

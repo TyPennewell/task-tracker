@@ -2,7 +2,7 @@
 
 A simple to-do list app made with plain HTML, CSS, and JavaScript. No frameworks, nothing to install.
 
-Claude (an AI assistant) wrote the code for this app, including the dark mode feature. I'm using it to learn how HTML, CSS, and JavaScript work together.
+Claude (an AI assistant) wrote the code for this app, including the dark mode and task editing features. I'm using it to learn how HTML, CSS, and JavaScript work together.
 
 ## Try it
 
@@ -12,6 +12,7 @@ Claude (an AI assistant) wrote the code for this app, including the dark mode fe
 
 - **Add tasks:** type something and press **Add** (or Enter).
 - **Check tasks off:** click the checkbox when you finish one.
+- **Edit tasks:** double-click a task (or click ✎) to change it. Press Enter to save or Escape to cancel.
 - **Delete tasks:** remove one you don't need.
 - **Filter:** show **All**, only **Active**, or only **Done** tasks.
 - **Clear completed:** remove every finished task at once.
@@ -33,5 +34,4 @@ Claude (an AI assistant) wrote the code for this app, including the dark mode fe
 
 ## Ideas for next time
 
-- Edit a task by double-clicking it
 - Add due dates or priority tags
